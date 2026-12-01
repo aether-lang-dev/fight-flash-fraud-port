@@ -118,4 +118,8 @@
 # 0.951.0 (2026-11-28): a TRACKING bump again, no new primitive needed, no source change;
 # AETHER_PIN stays 0.850.0. Verified on the released 0.951.0, FreeBSD 15.1 amd64 (ghostbsd):
 # gmake test-unit (4 passing). Nothing here uses contrib.xmp (the only change in 0.951.0).
-0.951.0
+# 0.958.0 (2026-12-01): a TRACKING bump again, no new primitive needed, no source change;
+# AETHER_PIN stays 0.850.0. Verified on the released 0.958.0, Linux x86_64 (ae-x64): make test-unit
+# (4 passing), make app and make test-ui under xvfb (2 passing). Nothing here declares a typed
+# local over a module-level slice var (the only change in 0.958.0).
+0.958.0
