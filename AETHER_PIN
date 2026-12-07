@@ -91,4 +91,11 @@
 # (AetherUIDriver UI, 2 passing, under xvfb), and a real f3 write / f3 read of
 # two 4 MB files (0 bytes lost). Not rebuilt on 0.850.0 itself: that is the
 # first release with the call, taken from its changelog, not a measured floor.
-0.850.0
+#
+# Raised 0.850.0 -> 0.974.0 (2026-12-07). Evidence-based: the GUI's widget
+# handles are aether-ui's distinct type ui.Widget, and "no widget" is
+# ui.NO_WIDGET (aether-ui 1cb4c82e), a module-level const of a distinct type
+# that compiles from aether #4003, first released in 0.974.0; aether-ui's own
+# floor is 0.974.0 from that commit. The CLI (src/, f3) needs nothing new, but
+# one pin covers the repo. Verified: see the commit.
+0.974.0

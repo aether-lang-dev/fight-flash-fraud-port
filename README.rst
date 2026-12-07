@@ -50,17 +50,18 @@ Two files, on two different clocks:
 
 ``AETHER_PIN``
     A *floor*: the oldest Aether this repo builds against, currently
-    ``0.850.0``, the release that introduced ``fs.close`` (the old
-    ``fs.file_close`` no longer exists from there on). Earlier needs were
-    ``std.spec`` (``0.538.0``) and the byte-slice ``fs.pwrite`` form
-    (``0.758.0``). It moves only when the code starts calling a
+    ``0.974.0``, the release whose compiler takes aether-ui's
+    ``ui.NO_WIDGET`` (a module-level constant of the distinct type
+    ``ui.Widget``) that the GUI uses. Earlier needs were ``std.spec``
+    (``0.538.0``), the byte-slice ``fs.pwrite`` form (``0.758.0``) and
+    ``fs.close`` (``0.850.0``). It moves only when the code starts calling a
     primitive an older Aether lacks, in the same commit that introduces the
     call. If your ``ae`` is already above it, ``bootstrap.sh`` leaves it
     alone.
 
 ``AETHER_FETCH``
     The known-good release to *install* when the floor is not met,
-    currently ``0.958.0``. It must be ``>=`` the pin, and it moves for
+    currently ``0.974.0``. It must be ``>=`` the pin, and it moves for
     reasons unrelated to language features — toolchain portability, a
     fixed codegen bug. A newer number is not automatically better; it is
     another thing to have tested.
