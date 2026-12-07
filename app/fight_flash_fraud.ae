@@ -413,7 +413,7 @@ main() {
             while ci < GRID_CELLS {
                 cell = aether_ui_text_create("")
                 ui.style_font_size(cell, 12.0)
-                ui.width(cell, 18)
+                ui.style_width(cell, 18)
                 intarr.intarr_set_raw(status_cells, ci, cell as int)
                 ui.grid_place(status_grid, cell, ci / GRID_COLS, ci % GRID_COLS, 1, 1)
                 ci = ci + 1
