@@ -13,19 +13,19 @@ const GRID_CELLS = 400
 
 extern aether_ui_textarea_set_text(handle: int, text: string)
 extern aether_ui_text_set_string(handle: int, text: string)
-extern aether_ui_text_create(label: string) -> int
+extern aether_ui_text_create(label: string) -> ui.Widget
 
-set_output(handle: int, text: string) {
-    aether_ui_textarea_set_text(handle, text)
+set_output(handle: ui.Widget, text: string) {
+    aether_ui_textarea_set_text(handle as int, text)
 }
 
-set_text_label(handle: int, text: string) {
-    aether_ui_text_set_string(handle, text)
+set_text_label(handle: ui.Widget, text: string) {
+    aether_ui_text_set_string(handle as int, text)
 }
 
 set_text_label_ref(handle_ref: ptr, text: string) {
     h = intarr.intarr_get_raw(handle_ref, 0)
-    if h != 0 { set_text_label(h, text) }
+    if h != 0 { set_text_label(h as ui.Widget, text) }
 }
 
 append_log(log: string, line: string) -> string {
@@ -36,13 +36,13 @@ cell_set(status_cells: ptr, index: int, label: string) {
     if index < 0 || index >= GRID_CELLS { return }
     h = intarr.intarr_get_raw(status_cells, index)
     if h != 0 {
-        set_text_label(h, label)
+        set_text_label(h as ui.Widget, label)
     }
 }
 
 set_button_enabled(handle_ref: ptr, enabled: int) {
     h = intarr.intarr_get_raw(handle_ref, 0)
-    if h != 0 { ui.style_enabled(h, enabled) }
+    if h != 0 { ui.style_enabled(h as ui.Widget, enabled) }
 }
 
 reset_cells(status_cells: ptr) {
@@ -232,8 +232,8 @@ pick_mount(paths: ptr, index: int) -> string {
 }
 
 write_range(path: string, start: long, end: long, file_size: long,
-            status_cells: ptr, status_handle: int, bottom_status_ref: ptr,
-            log_handle: int, log_text: string) -> (string, int) {
+            status_cells: ptr, status_handle: ui.Widget, bottom_status_ref: ptr,
+            log_handle: ui.Widget, log_text: string) -> (string, int) {
     fs.mkdir_p(path)
     count = range_count(start, end)
     reset_cells(status_cells)
@@ -267,8 +267,8 @@ write_range(path: string, start: long, end: long, file_size: long,
 }
 
 read_range(path: string, start: long, end: long, file_size_mb: long, status_cells: ptr,
-           status_handle: int, bottom_status_ref: ptr,
-           log_handle: int, log_text: string) -> string {
+           status_handle: ui.Widget, bottom_status_ref: ptr,
+           log_handle: ui.Widget, log_text: string) -> string {
     count = range_count(start, end)
     set_text_label(status_handle, "Reading ${count} file(s) from ${path}")
     set_text_label_ref(bottom_status_ref, "Reading and verifying")
@@ -312,13 +312,13 @@ main() {
     start_text = "1"
     end_text = "1"
     size_text = "1"
-    output_handle = 0
-    path_field = 0
-    path_description_handle = 0
-    read_button = 0
+    output_handle = 0 as ui.Widget
+    path_field = 0 as ui.Widget
+    path_description_handle = 0 as ui.Widget
+    read_button = 0 as ui.Widget
     read_button_ref = intarr.intarr_new_filled_raw(1, 0)
     bottom_status_ref = intarr.intarr_new_filled_raw(1, 0)
-    status_handle = 0
+    status_handle = 0 as ui.Widget
     log_text = ""
     log_hidden = 1
     write_ready = 0
@@ -414,7 +414,7 @@ main() {
                 cell = aether_ui_text_create("")
                 ui.style_font_size(cell, 12.0)
                 ui.width(cell, 18)
-                intarr.intarr_set_raw(status_cells, ci, cell)
+                intarr.intarr_set_raw(status_cells, ci, cell as int)
                 ui.grid_place(status_grid, cell, ci / GRID_COLS, ci % GRID_COLS, 1, 1)
                 ci = ci + 1
             }
@@ -461,7 +461,7 @@ main() {
                         }
                     }
                 }
-                intarr.intarr_set_raw(read_button_ref, 0, read_button)
+                intarr.intarr_set_raw(read_button_ref, 0, read_button as int)
                 ui.style_enabled(read_button, 0)
                 ui.btn("Show log") callback {
                     if log_hidden == 1 {
@@ -474,7 +474,7 @@ main() {
                 }
             }
             bottom_status_handle = ui.text("Ready")
-            intarr.intarr_set_raw(bottom_status_ref, 0, bottom_status_handle)
+            intarr.intarr_set_raw(bottom_status_ref, 0, bottom_status_handle as int)
 
             ui.spacer()
         }
