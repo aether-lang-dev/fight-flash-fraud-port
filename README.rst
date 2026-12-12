@@ -50,10 +50,11 @@ Two files, on two different clocks:
 
 ``AETHER_PIN``
     A *floor*: the oldest Aether this repo builds against, currently
-    ``0.974.0``, the release whose compiler takes aether-ui's
-    ``ui.NO_WIDGET`` (a module-level constant of the distinct type
-    ``ui.Widget``) that the GUI uses. Earlier needs were ``std.spec``
-    (``0.538.0``), the byte-slice ``fs.pwrite`` form (``0.758.0``) and
+    ``0.984.0``, the current release (since 2026-12-12 the floor follows
+    the release the suites last passed on; nothing older is supported).
+    The needs behind earlier floors were aether-ui's ``ui.NO_WIDGET``, a
+    module-level constant of the distinct type ``ui.Widget``
+    (``0.974.0``), ``std.spec`` (``0.538.0``), the byte-slice ``fs.pwrite`` form (``0.758.0``) and
     ``fs.close`` (``0.850.0``). It moves only when the code starts calling a
     primitive an older Aether lacks, in the same commit that introduces the
     call. If your ``ae`` is already above it, ``bootstrap.sh`` leaves it

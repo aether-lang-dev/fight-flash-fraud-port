@@ -98,4 +98,8 @@
 # that compiles from aether #4003, first released in 0.974.0; aether-ui's own
 # floor is 0.974.0 from that commit. The CLI (src/, f3) needs nothing new, but
 # one pin covers the repo. Verified: see the commit.
-0.974.0
+#
+# Raised 0.974.0 -> 0.984.0 (2026-12-12). NOT a new primitive: the family now
+# tracks the current Aether release and supports nothing older, so the floor
+# is the release AETHER_FETCH installs and the suites last passed on.
+0.984.0
