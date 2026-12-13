@@ -127,4 +127,8 @@
 # 0.984.0 (2026-12-12): a TRACKING bump again, no new primitive needed, no source change;
 # AETHER_PIN stays 0.974.0. Verified on the released 0.984.0, Linux x86_64 (ae-x64): make
 # test-unit (4 passing), make app and make test-ui under xvfb (2 passing).
-0.984.0
+# 0.985.0 (2026-12-13): a TRACKING bump again, no new primitive needed, no source change;
+# AETHER_PIN moves with it (the floor follows the current release). Verified on the
+# released 0.985.0, Linux x86_64 (ae-x64): make test-unit (4 passing), make test-ui under
+# xvfb (2 passing).
+0.985.0

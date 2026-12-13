@@ -102,4 +102,5 @@
 # Raised 0.974.0 -> 0.984.0 (2026-12-12). NOT a new primitive: the family now
 # tracks the current Aether release and supports nothing older, so the floor
 # is the release AETHER_FETCH installs and the suites last passed on.
-0.984.0
+# 0.984.0 -> 0.985.0 (2026-12-13): the same, a tracking move with the release.
+0.985.0

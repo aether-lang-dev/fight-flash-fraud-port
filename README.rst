@@ -50,7 +50,7 @@ Two files, on two different clocks:
 
 ``AETHER_PIN``
     A *floor*: the oldest Aether this repo builds against, currently
-    ``0.984.0``, the current release (since 2026-12-12 the floor follows
+    ``0.985.0``, the current release (since 2026-12-12 the floor follows
     the release the suites last passed on; nothing older is supported).
     The needs behind earlier floors were aether-ui's ``ui.NO_WIDGET``, a
     module-level constant of the distinct type ``ui.Widget``
@@ -62,7 +62,7 @@ Two files, on two different clocks:
 
 ``AETHER_FETCH``
     The known-good release to *install* when the floor is not met,
-    currently ``0.984.0``. It must be ``>=`` the pin, and it moves for
+    currently ``0.985.0``. It must be ``>=`` the pin, and it moves for
     reasons unrelated to language features — toolchain portability, a
     fixed codegen bug. A newer number is not automatically better; it is
     another thing to have tested.
