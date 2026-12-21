@@ -29,7 +29,7 @@ if [ ! -f "$AETHER_UI_DIR/tests/lib/uidriver.ae" ]; then
 fi
 
 cd "$ROOT"
-make app
+make app-driver
 rm -rf /tmp/f3-aether-ui
 
 cleanup() {
@@ -62,7 +62,7 @@ wait_driver() {
 
 start_app() {
     : >"$LOG"
-    AETHER_UI_HEADLESS=1 AETHER_UI_TEST_PORT="$PORT" "$@" ./build/fight_flash_fraud >"$LOG" 2>&1 &
+    AETHER_UI_HEADLESS=1 AETHER_UI_TEST_PORT="$PORT" "$@" ./build/fight_flash_fraud-driver >"$LOG" 2>&1 &
     APP_PID=$!
 }
 

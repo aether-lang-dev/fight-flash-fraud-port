@@ -37,10 +37,13 @@ builds the app and runs the tests.
 
 The two dependencies use deliberately different mechanisms. Aether is a
 *released toolchain*, installed to ``~/.local`` by its own remote
-installer — no clone and no build-from-source. ``aether-ui`` has to be a
-*source checkout*, because ``scripts/build-ui.sh`` compiles its backend C
-(``aether_ui_gtk4.c`` and friends) directly and ``scripts/test-ui.sh``
-puts ``tests/lib/uidriver.ae`` on the module path.
+installer — no clone and no build-from-source. ``aether-ui`` is a
+*source checkout* on the module path: ``scripts/build-ui.sh`` is
+``ae build --lib <aether-ui>``, and ``import ui`` brings its native backend
+(GTK4, AppKit or Win32, with their libraries and flags) itself;
+``scripts/test-ui.sh`` also puts ``tests/lib/uidriver.ae`` on the module
+path. ``make app`` builds the app without the AetherUIDriver test server;
+``make app-driver`` (which ``make test-ui`` uses) builds it in.
 
 
 Aether version
@@ -50,8 +53,9 @@ Two files, on two different clocks:
 
 ``AETHER_PIN``
     A *floor*: the oldest Aether this repo builds against, currently
-    ``0.985.0``, the current release (since 2026-12-12 the floor follows
-    the release the suites last passed on; nothing older is supported).
+    ``0.1007.0``, the first release that reads the ``@cflags`` and
+    ``@pkg_config`` aether-ui's ``import ui`` declares its backend with
+    (nothing older is supported).
     The needs behind earlier floors were aether-ui's ``ui.NO_WIDGET``, a
     module-level constant of the distinct type ``ui.Widget``
     (``0.974.0``), ``std.spec`` (``0.538.0``), the byte-slice ``fs.pwrite`` form (``0.758.0``) and
@@ -62,7 +66,7 @@ Two files, on two different clocks:
 
 ``AETHER_FETCH``
     The known-good release to *install* when the floor is not met,
-    currently ``0.985.0``. It must be ``>=`` the pin, and it moves for
+    currently ``0.1007.0``. It must be ``>=`` the pin, and it moves for
     reasons unrelated to language features — toolchain portability, a
     fixed codegen bug. A newer number is not automatically better; it is
     another thing to have tested.

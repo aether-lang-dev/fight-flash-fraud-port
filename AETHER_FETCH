@@ -131,4 +131,8 @@
 # AETHER_PIN moves with it (the floor follows the current release). Verified on the
 # released 0.985.0, Linux x86_64 (ae-x64): make test-unit (4 passing), make test-ui under
 # xvfb (2 passing).
-0.985.0
+# 0.1007.0 (2026-12-21): moves with AETHER_PIN (0.985.0 -> 0.1007.0), which now needs it:
+# `import ui` brings aether-ui's backend (@cflags, @pkg_config). Verified on the released
+# 0.1007.0, Linux x86_64 (cachyos): make test-unit (4 passing), make test-ui (2 passing);
+# macOS arm64: make app, make app-driver, make test-unit (4 passing).
+0.1007.0

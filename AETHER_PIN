@@ -103,4 +103,9 @@
 # tracks the current Aether release and supports nothing older, so the floor
 # is the release AETHER_FETCH installs and the suites last passed on.
 # 0.984.0 -> 0.985.0 (2026-12-13): the same, a tracking move with the release.
-0.985.0
+#
+# Raised 0.985.0 -> 0.1007.0 (2026-12-21). Evidence-based: scripts/build-ui.sh
+# is now `ae build --lib <aether-ui>`, and `import ui` brings its native
+# backend through ui/module.ae's @cflags and @pkg_config (aether-ui fa1223f9),
+# which Aether first reads in 0.1007.0. Verified: see the commit.
+0.1007.0

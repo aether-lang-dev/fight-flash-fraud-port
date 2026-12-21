@@ -3,5 +3,5 @@ name = "f3"
 path = "src/f3.ae"
 
 [build]
-cflags = "-std=c17 -Wall -Wextra -I. ${AETHER_F3_CFLAGS}"
+cflags = "-std=gnu17 -Wall -Wextra -I. ${AETHER_F3_CFLAGS}"
 link_flags = "-lm ${AETHER_F3_LINK_FLAGS}"

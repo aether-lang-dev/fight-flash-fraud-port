@@ -13,9 +13,9 @@
 #              AETHER_PIN / AETHER_FETCH files beside this script.
 #
 #   aether-ui  A SOURCE CHECKOUT, and it has to be. scripts/build-ui.sh
-#              compiles its backend C directly (aether_ui_gtk4.c and
-#              friends) and scripts/test-ui.sh puts tests/lib/uidriver.ae
-#              on the module path. Those are files in a tree, not an
+#              puts it on the module path (`import ui` brings its native
+#              backend C with it) and scripts/test-ui.sh adds its
+#              tests/lib/uidriver.ae. Those are files in a tree, not an
 #              installable artifact, so this one is still a git clone.
 #
 # aeocha is GONE and is not fetched by anything here. Its BDD core was
