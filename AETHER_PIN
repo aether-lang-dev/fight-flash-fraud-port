@@ -108,4 +108,7 @@
 # is now `ae build --lib <aether-ui>`, and `import ui` brings its native
 # backend through ui/module.ae's @cflags and @pkg_config (aether-ui fa1223f9),
 # which Aether first reads in 0.1007.0. Verified: see the commit.
-0.1007.0
+#
+# 0.1007.0 -> 0.1020.0 (2026-12-23): a tracking move with the release, no new
+# primitive and no source change.
+0.1020.0

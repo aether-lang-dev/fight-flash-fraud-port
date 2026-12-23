@@ -135,4 +135,7 @@
 # `import ui` brings aether-ui's backend (@cflags, @pkg_config). Verified on the released
 # 0.1007.0, Linux x86_64 (cachyos): make test-unit (4 passing), make test-ui (2 passing);
 # macOS arm64: make app, make app-driver, make test-unit (4 passing).
-0.1007.0
+# 0.1020.0 (2026-12-23): a TRACKING bump, no new primitive needed, no source change;
+# AETHER_PIN moves with it. Verified on the released 0.1020.0, macOS arm64: make all,
+# app, app-driver, test-unit (4 passing); make test-ui not run.
+0.1020.0
