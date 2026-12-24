@@ -138,4 +138,6 @@
 # 0.1020.0 (2026-12-23): a TRACKING bump, no new primitive needed, no source change;
 # AETHER_PIN moves with it. Verified on the released 0.1020.0, macOS arm64: make all,
 # app, app-driver, test-unit (4 passing); make test-ui not run.
-0.1020.0
+# 0.1023.0 (2026-12-24): a TRACKING bump, no new primitive needed, no source change;
+# AETHER_PIN moves with it. Verified on the released 0.1023.0, macOS arm64: see the commit.
+0.1023.0
