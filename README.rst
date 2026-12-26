@@ -39,10 +39,12 @@ The two dependencies use deliberately different mechanisms. Aether is a
 *released toolchain*, installed to ``~/.local`` by its own remote
 installer — no clone and no build-from-source. ``aether-ui`` is a
 *source checkout* on the module path: ``scripts/build-ui.sh`` is
-``ae build --lib <aether-ui>``, and ``import ui`` brings its native backend
+``ae build --lib <aether-ui> --lib <aether-ui>/deps/ae2d``, and ``import ui`` brings its native backend
 (GTK4, AppKit or Win32, with their libraries and flags) itself;
 ``scripts/test-ui.sh`` also puts ``tests/lib/uidriver.ae`` on the module
-path. ``make app`` builds the app without the AetherUIDriver test server;
+path. ``deps/ae2d`` is a git submodule of ``aether-ui``: ``bootstrap.sh``
+initialises it, and in a checkout of your own run
+``git submodule update --init`` there. ``make app`` builds the app without the AetherUIDriver test server;
 ``make app-driver`` (which ``make test-ui`` uses) builds it in.
 
 

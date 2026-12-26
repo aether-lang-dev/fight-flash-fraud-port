@@ -114,6 +114,12 @@ else
     say "aether-ui: checkout $AETHER_UI_REF"
     git -C "$AETHER_UI_DIR" checkout "$AETHER_UI_REF"
 fi
+# deps/ae2d is a git submodule of aether-ui (the 2D core `ui` draws with).
+# Initialised only when empty, so an existing checkout's own ae2d is left alone.
+if [ ! -f "$AETHER_UI_DIR/deps/ae2d/ae2d/scene.ae" ]; then
+    say "aether-ui: git submodule update --init"
+    git -C "$AETHER_UI_DIR" submodule update --init
+fi
 [ -f "$AETHER_UI_DIR/tests/lib/uidriver.ae" ] \
     || die "aether-ui checkout at $AETHER_UI_DIR has no tests/lib/uidriver.ae"
 
