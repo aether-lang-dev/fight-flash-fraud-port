@@ -112,4 +112,5 @@
 # 0.1007.0 -> 0.1020.0 (2026-12-23): a tracking move with the release, no new
 # primitive and no source change.
 # 0.1020.0 -> 0.1023.0 (2026-12-24): the same, a tracking move with the release.
-0.1023.0
+# 0.1023.0 -> 0.1053.0 (2026-12-31): the same again.
+0.1053.0
