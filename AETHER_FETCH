@@ -144,4 +144,6 @@
 # AETHER_PIN moves with it. Verified on the released 0.1053.0, macOS arm64: see the commit.
 # 0.1055.0 (2026-12-31): a TRACKING bump again, no new primitive needed, no source change.
 # AETHER_PIN moves with it. Verified on the released 0.1055.0, macOS arm64: see the commit.
-0.1055.0
+# 0.1060.0 (2027-01-02): a TRACKING bump again, no new primitive needed, no source change.
+# AETHER_PIN moves with it: see the commit for what was verified.
+0.1060.0
